@@ -1,0 +1,21 @@
+<h1>Search a Drink</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Search</button>
+</form>
+
+{% if drinks %}
+    <h2>Results:</h2>
+    <ul>
+        {% for drink in drinks %}
+            <li>
+                <a href="{% url 'drink_details' drink.idDrink %}">
+                    {{ drink.strDrink }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% elif request.method == "POST" %}
+    <p>No results found.</p>
+{% endif %}

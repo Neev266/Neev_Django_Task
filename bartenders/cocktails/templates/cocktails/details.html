@@ -1,0 +1,15 @@
+<h1>{{ drink.strDrink }}</h1>
+
+<img src="{{ drink.strDrinkThumb }}" alt="{{ drink.strDrink }}" width="300"><br><br>
+
+<h3>Instructions:</h3>
+<p>{{ drink.strInstructions }}</p>
+
+<h3>Ingredients:</h3>
+<ul>
+    {% for item in ingredients %}
+        <li>{{ item }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'search_drink' %}">🔙 Back to search</a>
